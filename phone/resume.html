@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7FAF9">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="format-detection" content="telephone=no">
+<title>陈屿 CHEN YU · 简历（手机版）</title>
+<meta name="description" content="陈屿的个人简历手机版：经历、能力、项目案例与联系方式。">
+
+<!--
+  ============================================================
+  替换清单（手机端简历 phone/resume.html）
+  1  <title> / <meta description>
+  2  姓名与英文名、职位、一句话
+  3  基本信息行（.rows）
+  4  数字条（.stats 四项）
+  5  关于我（.prose 两段 + .principle 三条）
+  6  能力卡片（.skill-grid 六个）
+  7  工作经历（.tl 三个）
+  8  项目（.cards 横滑四张 + 文件底部 PROJECTS 数据）
+  9  工具栈（.stack 三组）
+  10 教育荣誉（.edu 两张）
+  11 联系（邮箱 / 微信 / 电话 / 表单）
+  12 底部操作条（.dock 三个动作）与页脚
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+:root{
+  --aqua:#69D2E7;
+  --mint:#A7DBD8;
+  --cream:#E0E4CC;
+  --orange:#F38630;
+  --deep:#FA6900;
+  --ink:#0F232A;
+  --ink-soft:#1E3A42;
+  --muted:#5F7378;
+  --line:#DCE8E5;
+  --line-soft:#E9F1EF;
+  --paper:#F7FAF9;
+  --card:#FFFFFF;
+  --night:#0B1C22;
+  --sans:"Inter","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Songti SC","Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --shadow:0 14px 34px rgba(15,35,42,.1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --bar-h:56px;
+  --dock-h:calc(64px + var(--safe-b));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,rgba(15,35,42,.04) 1px,transparent 1px),
+    linear-gradient(rgba(15,35,42,.04) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(120% 60% at 50% 0%,#000 18%,transparent 76%);
+  mask-image:radial-gradient(120% 60% at 50% 0%,#000 18%,transparent 76%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+svg{display:block}
+::selection{background:rgba(105,210,231,.35)}
+
+.app{max-width:560px;margin:0 auto;position:relative}
+
+/* ============ 顶栏 ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,250,249,.9);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--line);
+  padding-top:var(--safe-t);
+}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aqua),var(--mint) 45%,var(--orange));transition:width .1s linear}
+.bar{height:var(--bar-h);display:flex;align-items:center;gap:10px;padding:0 14px}
+.back{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.back svg{width:15px;height:15px}
+.who{min-width:0;flex:1 1 auto}
+.who b{display:block;font-size:13px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font:500 8px/1.5 var(--mono);letter-spacing:.18em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-btn{
+  width:40px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.menu-btn i{display:block;position:relative;width:16px;height:1.5px;background:var(--ink);border-radius:2px}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink);border-radius:2px}
+.menu-btn i::before{top:-5px}.menu-btn i::after{top:5px}
+
+/* ============ 抽屉菜单 ============ */
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.open{display:block}
+.drawer-mask{position:absolute;inset:0;background:rgba(9,26,32,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .25s var(--ease)}
+.drawer-panel{
+  position:absolute;inset:0;background:var(--paper);
+  padding:calc(16px + var(--safe-t)) 20px calc(20px + var(--safe-b));
+  display:flex;flex-direction:column;overflow-y:auto;
+  animation:slideUp .3s var(--ease);
+}
+@keyframes slideUp{from{transform:translateY(18px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawer-head b{font:600 10px/1.6 var(--mono);letter-spacing:.18em;color:var(--muted)}
+.drawer-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--muted);display:grid;place-items:center}
+.drawer nav{display:flex;flex-direction:column;padding:10px 0}
+.drawer nav a{
+  display:flex;align-items:baseline;gap:12px;
+  padding:15px 4px;border-bottom:1px solid var(--line-soft);
+  font-size:18px;font-weight:600;color:var(--ink-soft);
+}
+.drawer nav a small{font:500 9px/1 var(--mono);letter-spacing:.14em;color:#9AAAB0}
+.drawer nav a:active{background:rgba(105,210,231,.14)}
+.drawer-foot{margin-top:auto;padding-top:16px;font:500 9.5px/2 var(--mono);letter-spacing:.1em;color:#93A5AB}
+.drawer-foot a{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#7B8F95;border-top:1px solid var(--line-soft)}
+
+/* ============ 通用 ============ */
+.sec{padding:44px 20px 0;scroll-margin-top:calc(var(--bar-h) + var(--safe-t) + 12px)}
+.sec-key{
+  display:flex;align-items:center;gap:8px;
+  font:600 9px/1.6 var(--mono);letter-spacing:.18em;color:#9AAAB0;text-transform:uppercase;
+}
+.sec-key b{color:var(--deep)}
+.sec-key::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+h2{margin:10px 0 0;font-size:clamp(21px,6vw,26px);line-height:1.28;letter-spacing:-.02em;font-weight:700}
+.sec > p.intro{margin:8px 0 18px;font-size:12.5px;line-height:1.8;color:var(--muted)}
+
+/* ============ Hero ============ */
+.hero{padding:26px 20px 0}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 9px/1 var(--mono);letter-spacing:.2em;color:#1F7C93;text-transform:uppercase;
+}
+.kicker i{width:20px;height:1px;background:var(--aqua);box-shadow:0 0 0 3px rgba(105,210,231,.16)}
+h1{margin:12px 0 0;font-size:clamp(34px,10vw,44px);line-height:1.04;letter-spacing:-.03em;font-weight:800}
+h1 .en{
+  display:block;margin-top:8px;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(14px,4.4vw,18px);letter-spacing:.14em;color:#93A5AB;
+}
+.role{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--ink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.role .sep{color:var(--orange);font-weight:400}
+.role b{color:var(--deep)}
+.lead{margin:10px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted)}
+.hero-actions{display:flex;gap:8px;margin-top:16px}
+.hero-actions .btn{flex:1 1 0;min-height:46px;font-size:13px;border-radius:13px;padding:0 12px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:46px;padding:0 18px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  transition:transform .18s var(--ease);
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{border:0;color:#fff;background:linear-gradient(118deg,var(--orange),var(--deep) 72%);box-shadow:0 10px 22px rgba(250,105,0,.24)}
+
+/* 基本信息 */
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.rows div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.rows dt{font:600 8.5px/1.7 var(--mono);letter-spacing:.18em;color:#9AAAB0;text-transform:uppercase;flex:0 0 auto}
+.rows dd{font-size:12.5px;font-weight:600;color:var(--ink-soft);text-align:right}
+
+/* 数字条 */
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border-top:1px solid var(--line)}
+.stats div{padding:14px 12px;border-bottom:1px solid var(--line-soft)}
+.stats div:nth-child(odd){border-right:1px solid var(--line-soft);padding-left:0}
+.stats div:nth-child(even){padding-left:14px}
+.stats b{display:block;font-size:24px;line-height:1;letter-spacing:-.03em;font-weight:800;font-variant-numeric:tabular-nums}
+.stats b i{font-style:normal;font-size:.5em;color:var(--deep);margin-left:2px;font-weight:700}
+.stats span{display:block;margin-top:7px;font:600 8px/1.5 var(--mono);letter-spacing:.14em;color:#9AAAB0;text-transform:uppercase}
+
+/* ============ 关于 ============ */
+.prose p{margin:0 0 12px;font-size:12.5px;line-height:1.95;color:#41575E}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--ink);font-weight:600;background:linear-gradient(transparent 68%,rgba(105,210,231,.42) 68%)}
+.principle{margin-top:16px;display:grid;gap:2px}
+.principle li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.8;color:var(--muted)}
+.principle b{font:600 9px/1.9 var(--mono);letter-spacing:.1em;color:var(--deep)}
+.principle strong{display:block;color:var(--ink);font-size:12.5px;font-weight:600;margin-bottom:2px}
+
+/* ============ 能力 ============ */
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.skill-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.skill-card h3{margin:0;font-size:13px;font-weight:600;letter-spacing:0}
+.skill-card p{margin:3px 0 10px;font-size:10.5px;line-height:1.6;color:#8FA1A7;min-height:2.4em}
+.dots{display:flex;gap:4px;margin-bottom:7px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#DCE6E3}
+.dots i.on{background:var(--ink)}
+.skill-card .lvl{font:600 8.5px/1.6 var(--mono);letter-spacing:.12em;color:#9AAAB0}
+.skill-card .lvl b{color:var(--deep);font-weight:600}
+
+/* ============ 经历 ============ */
+.tl{margin-top:16px;border-top:1px solid var(--line)}
+.tl-item{position:relative;padding:16px 0 16px 16px;border-bottom:1px solid var(--line-soft)}
+.tl-item::before{
+  content:"";position:absolute;left:0;top:21px;width:7px;height:7px;border-radius:50%;
+  background:#fff;border:2px solid var(--aqua);
+}
+.tl-when{font:600 9.5px/1.7 var(--mono);letter-spacing:.1em;color:#8FA1A7}
+.tl-when .now{display:inline-flex;align-items:center;gap:5px;color:var(--deep);margin-left:8px}
+.tl-when .now i{width:4px;height:4px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 3px rgba(250,105,0,.16)}
+.tl-item h3{margin:5px 0 0;font-size:14.5px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.tl-item h3 em{font-style:normal;font-size:12px;font-weight:600;color:var(--deep)}
+.tl-item ul{margin:8px 0 0;display:grid;gap:5px}
+.tl-item li{position:relative;padding-left:13px;font-size:11.5px;line-height:1.8;color:var(--muted)}
+.tl-item li::before{content:"";position:absolute;left:1px;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--mint)}
+.tl-item li b{color:var(--ink-soft);font-weight:600}
+
+/* ============ 项目横滑 ============ */
+.cards-wrap{margin:16px -20px 0}
+.cards{
+  display:flex;gap:12px;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  padding:0 20px 6px;scroll-padding-left:20px;
+  scrollbar-width:none;
+}
+.cards::-webkit-scrollbar{display:none}
+.pcard{
+  flex:0 0 78%;scroll-snap-align:start;
+  display:block;text-align:left;padding:0;cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 8px 20px rgba(15,35,42,.05);
+  transition:transform .2s var(--ease);
+}
+.pcard:active{transform:scale(.99)}
+.pthumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#fff,#EEF5F3 60%,#E7F0EE)}
+.pthumb::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(15,35,42,.09) 1px,transparent 1px);background-size:14px 14px;
+  -webkit-mask-image:radial-gradient(90% 90% at 50% 50%,#000,transparent 92%);
+  mask-image:radial-gradient(90% 90% at 50% 50%,#000,transparent 92%);
+}
+.pthumb svg{position:relative;z-index:1;width:100%;height:100%}
+.pindex{position:absolute;z-index:2;top:10px;left:12px;font:600 8px/1 var(--mono);letter-spacing:.16em;color:#8FA1A7}
+.ptag{
+  position:absolute;z-index:2;top:10px;right:10px;
+  font:600 8px/1 var(--mono);letter-spacing:.08em;color:var(--deep);
+  background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:4px 8px;
+}
+.pbody{padding:12px 13px 13px;border-top:1px solid var(--line-soft)}
+.pbody h3{margin:0;font-size:13.5px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pbody h3 small{font:500 8.5px/1.6 var(--mono);letter-spacing:.1em;color:#A2B0B5}
+.pbody p{margin:6px 0 10px;font-size:11px;line-height:1.7;color:var(--muted)}
+.pbody .more{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:9px;font:500 8.5px/1.6 var(--mono);letter-spacing:.1em;color:#9AAAB0}
+.pbody .more b{color:var(--deep);font-size:10.5px}
+.swipe-hint{margin:8px 20px 0;font:500 8.5px/1.6 var(--mono);letter-spacing:.14em;color:#A2B0B5;display:flex;align-items:center;gap:6px}
+.swipe-hint::after{content:"";flex:1 1 auto;height:1px;background:var(--line-soft)}
+
+/* ============ 工具栈 ============ */
+.stack{margin-top:16px;display:grid;gap:14px}
+.stack h3{margin:0 0 8px;font:600 8.5px/1.6 var(--mono);letter-spacing:.18em;color:#9AAAB0;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:11px;font-weight:500;color:#4A6067;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+
+/* ============ 教育 ============ */
+.edu{margin-top:16px;display:grid;gap:10px}
+.edu-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.edu-card h3{margin:0;font-size:13.5px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.edu-card h3 small{font:500 8.5px/1.6 var(--mono);letter-spacing:.1em;color:#9AAAB0}
+.edu-card > p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.edu-card ul{margin-top:10px;display:grid;gap:7px}
+.edu-card li{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:11px;line-height:1.7;color:var(--muted)}
+.edu-card li b{font:600 8.5px/2 var(--mono);letter-spacing:.06em;color:var(--deep)}
+
+/* ============ 联系 ============ */
+.contact-sec{padding:44px 12px 0}
+.contact{
+  position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#0C2027,#102D34 55%,#0A1A20);
+  border-radius:22px;color:#E7EEEF;padding:22px 18px;
+}
+.contact::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 46% at 92% 4%,rgba(105,210,231,.2),transparent 70%),
+    radial-gradient(50% 40% at 0% 98%,rgba(243,134,48,.16),transparent 72%);
+}
+.contact>*{position:relative;z-index:1}
+.contact .kicker{color:#7BD3E4}
+.contact .kicker i{background:#7BD3E4;box-shadow:0 0 0 3px rgba(123,211,228,.18)}
+.contact h2{margin:10px 0 0;color:#fff;font-size:clamp(20px,5.8vw,25px)}
+.contact h2 em{font-style:normal;color:#F38630}
+.contact .lead{margin:8px 0 0;color:#9FB3B8;font-size:11.5px}
+.clist{margin-top:18px;display:grid;gap:0}
+.clist a,.clist div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.clist span{font:600 8px/1.6 var(--mono);letter-spacing:.18em;color:#7E9499;text-transform:uppercase}
+.clist b{font-size:12px;font-weight:600;color:#DCE7E9}
+.clist .tap{font:500 8px/1.6 var(--mono);letter-spacing:.1em;color:#7BD3E4;margin-left:8px}
+
+.form{margin-top:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.form label{display:block;font:600 8px/1.7 var(--mono);letter-spacing:.18em;color:#8FA6AB;margin-bottom:6px;text-transform:uppercase}
+.form input,.form textarea{
+  width:100%;border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  background:rgba(6,20,25,.55);color:#EAF1F2;
+  font-family:var(--sans);font-size:14px;padding:11px 12px;margin-bottom:12px;resize:vertical;
+}
+.form input::placeholder,.form textarea::placeholder{color:#647B81}
+.form input:focus,.form textarea:focus{outline:none;border-color:rgba(105,210,231,.7);background:rgba(6,20,25,.8)}
+.form .btn{width:100%;min-height:48px}
+.form-msg{min-height:18px;margin:9px 0 0;font-size:11px;color:#F38630}
+.form .hint{margin:9px 0 0;font:500 8.5px/1.8 var(--mono);letter-spacing:.06em;color:#6C8288}
+
+/* ============ 页脚 ============ */
+footer{padding:24px 20px calc(var(--dock-h) + 22px);border-top:1px solid var(--line);margin-top:40px}
+.foot-in{display:grid;gap:10px;font:500 9px/1.9 var(--mono);letter-spacing:.1em;color:#93A5AB}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px}
+.foot-in a{color:#7B8F95}
+.swatches{display:flex;gap:4px;align-items:center}
+.swatches i{width:7px;height:7px;border-radius:50%}
+
+/* ============ 底部操作条 ============ */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:55;
+  display:flex;gap:8px;align-items:center;
+  padding:10px 14px calc(10px + var(--safe-b));
+  background:rgba(247,250,249,.92);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  border-top:1px solid var(--line);
+}
+.dock .app-max{display:flex;gap:8px;width:100%;max-width:560px;margin:0 auto}
+.dock-btn{
+  flex:1 1 0;min-height:46px;border-radius:13px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11px;font-weight:600;
+}
+.dock-btn small{font:500 7px/1 var(--mono);letter-spacing:.14em;color:#A2B0B5}
+.dock-btn.primary{
+  border:0;color:#fff;background:linear-gradient(118deg,var(--orange),var(--deep) 72%);
+  box-shadow:0 10px 22px rgba(250,105,0,.26);
+}
+.dock-btn.primary small{color:rgba(255,255,255,.75)}
+.dock-btn:active{transform:scale(.98)}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:14px;bottom:calc(var(--dock-h) + 14px);z-index:54;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:.28s var(--ease);
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:14px;height:14px}
+
+/* ============ 项目详情（上滑面板） ============ */
+.sheet-modal{position:fixed;inset:0;z-index:90;display:none}
+.sheet-modal.open{display:block}
+.sm-mask{position:absolute;inset:0;background:rgba(9,26,32,.52);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .25s var(--ease)}
+.sm-panel{
+  position:absolute;left:0;right:0;bottom:0;
+  max-height:90vh;max-height:90svh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border-radius:22px 22px 0 0;
+  padding-bottom:calc(20px + var(--safe-b));
+  animation:sheetIn .34s var(--ease);
+  overscroll-behavior:contain;
+}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+.sm-grip{width:38px;height:4px;border-radius:99px;background:#D8E3E0;margin:8px auto 0}
+.sm-head{
+  position:sticky;top:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 18px 10px;
+  background:linear-gradient(var(--paper) 72%,rgba(247,250,249,.86));
+}
+.sm-head .fig{font:600 8.5px/1.6 var(--mono);letter-spacing:.16em;color:#93A5AB}
+.sm-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:15px;display:grid;place-items:center}
+.sm-art{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 110% at 25% 10%,#fff,#EAF2F0 62%,#E1EDEB);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sm-art svg{width:100%;height:100%}
+.sm-body{padding:16px 20px 0}
+.sm-body .en{font:500 8.5px/1.6 var(--mono);letter-spacing:.16em;color:#9AAAB0;text-transform:uppercase}
+.sm-body h3{margin:6px 0 0;font-size:clamp(20px,5.6vw,24px);letter-spacing:-.02em}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tags span{font-size:10.5px;color:#4A6067;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.sm-body p.desc{margin:12px 0 0;font-size:12px;line-height:1.8;color:var(--muted)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.spec span{display:block;font:600 7.5px/1.5 var(--mono);letter-spacing:.14em;color:#9AAAB0;text-transform:uppercase}
+.spec b{display:block;margin-top:2px;font-size:12px}
+.block{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.block b.k{display:block;font:600 8.5px/1.6 var(--mono);letter-spacing:.16em;color:var(--deep);text-transform:uppercase}
+.block p{margin:5px 0 0;font-size:11.5px;line-height:1.85;color:var(--muted)}
+.sm-actions{display:flex;gap:8px;margin-top:18px}
+.sm-actions .btn{flex:1 1 0}
+
+/* 提示条 */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--dock-h) + 18px);transform:translate(-50%,16px);
+  z-index:95;max-width:88vw;
+  background:rgba(12,32,39,.94);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:11.5px;
+  opacity:0;pointer-events:none;transition:.28s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 打印 ============ */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  body::before,.topbar,.drawer,.dock,.to-top,.sheet-modal,.form,.toast,.swipe-hint,.hero-actions{display:none!important}
+  footer{padding-bottom:10px}
+  .contact{background:#fff!important;color:#000;border:1px solid #ccc}
+  .contact h2,.contact .lead,.clist b,.contact .kicker{color:#000!important}
+  .contact::before{display:none}
+  .pcard{flex:1 1 100%}
+  .cards{flex-direction:column;overflow:visible}
+  .sec{padding-top:18px;break-inside:avoid}
+  a{color:#000}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar" id="topbar">
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="bar">
+      <a class="back" href="index.html" aria-label="返回封面">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13 5 8l5-5"/>
+        </svg>
+      </a>
+      <div class="who">
+        <b>陈屿 / CHEN YU</b>
+        <span>RESUME · 2026 · PHONE</span>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer"><i></i></button>
+    </div>
+  </header>
+
+  <!-- ============ 抽屉菜单 ============ -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-mask" id="drawerMask" aria-label="关闭菜单" tabindex="-1"></button>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="导航菜单">
+      <div class="drawer-head">
+        <b>MENU / 导航</b>
+        <button class="drawer-close" id="drawerClose" aria-label="关闭">×</button>
+      </div>
+      <nav>
+        <a href="#about" data-scroll><small>01</small>关于我</a>
+        <a href="#skills" data-scroll><small>02</small>能力</a>
+        <a href="#experience" data-scroll><small>03</small>经历</a>
+        <a href="#work" data-scroll><small>04</small>项目</a>
+        <a href="#stack" data-scroll><small>05</small>工具栈</a>
+        <a href="#education" data-scroll><small>06</small>教育荣誉</a>
+        <a href="#contact" data-scroll><small>07</small>联系方式</a>
+      </nav>
+      <div class="drawer-foot">
+        <a href="../computer/resume.html">切换到电脑版 <span>→</span></a>
+        <a href="../assets/resume.pdf" download="陈屿-简历.pdf">下载 PDF <span>↓</span></a>
+        <a href="index.html">返回封面 <span>←</span></a>
+        <span>© 2026 CHEN YU</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <p class="kicker"><i></i>PROFILE / 2026</p>
+      <h1>陈屿<span class="en">Chen Yu</span></h1>
+      <p class="role">数字产品设计师 <span class="sep">/</span> <b>前端开发</b></p>
+      <p class="lead">六年时间，在设计与代码之间来回走。擅长把复杂业务拆成清晰的信息结构，再亲手做成能上线的界面。</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work" data-scroll>看项目</a>
+        <a class="btn" href="#contact" data-scroll>聊合作</a>
+      </div>
+
+      <dl class="rows">
+        <div><dt>院校</dt><dd>某某大学</dd></div>
+        <div><dt>所在地</dt><dd>北京</dd></div>
+        <div><dt>学历</dt><dd>大数据管理与应用 · 学士</dd></div>
+        <div><dt>联系电话</dt><dd>13617645948</dd></div>
+      </dl>
+
+      <div class="stats">
+        <!-- 占位数字：待替换为真实数据 -->
+        <div title="占位数字，待替换"><b>XX<i>年</i></b><span>Experience</span></div>
+        <div title="占位数字，待替换"><b>XX<i>+</i></b><span>Projects</span></div>
+        <div title="占位数字，待替换"><b>XX<i>项</i></b><span>Awards</span></div>
+        <div title="占位数字，待替换"><b>XX<i>人</i></b><span>Team</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 关于 ============ -->
+    <section class="sec" id="about">
+      <div class="sec-key"><b>01</b> / ABOUT</div>
+      <h2>先理解问题，再动手做界面。</h2>
+
+      <div class="prose" style="margin-top:14px">
+        <p>我是陈屿，一名在设计与工程之间工作的产品设计师。六年在三家公司做过 B 端后台、数据看板与 C 端应用，从 0 到 1 负责过完整产品线，也把三个历史系统重构进了统一设计语言。</p>
+        <p>习惯是<strong>把设计稿当作交付的起点</strong>：组件怎么命名、状态怎么覆盖、动效怎么降级，这些在画图阶段就该定下来。</p>
+      </div>
+
+      <ul class="principle">
+        <li><b>01</b><div><strong>结构优先</strong>先对齐信息层级与任务路径，再谈视觉风格。</div></li>
+        <li><b>02</b><div><strong>可交付</strong>交付物包含状态、边界与降级方案。</div></li>
+        <li><b>03</b><div><strong>看数据</strong>上线后回看行为数据，用结果修正下一版判断。</div></li>
+      </ul>
+    </section>
+
+    <!-- ============ 02 能力 ============ -->
+    <section class="sec" id="skills">
+      <div class="sec-key"><b>02</b> / CAPABILITY</div>
+      <h2>能力矩阵。</h2>
+      <p class="intro">实心点代表参与深度：五个 = 能定标准，四个 = 能独立交付，三个 = 能配合完成。</p>
+
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>产品设计</h3>
+          <p>需求梳理 / 信息架构 / 交互原型</p>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="lvl"><b>主导</b> LEAD</div>
+        </article>
+        <article class="skill-card">
+          <h3>设计系统</h3>
+          <p>令牌 / 组件库 / 文档与评审</p>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="lvl"><b>主导</b> LEAD</div>
+        </article>
+        <article class="skill-card">
+          <h3>Web 前端</h3>
+          <p>TypeScript / React / 动效实现</p>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="lvl"><b>熟练</b> PROFICIENT</div>
+        </article>
+        <article class="skill-card">
+          <h3>数据可视化</h3>
+          <p>图表规范 / 仪表盘 / D3</p>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="lvl"><b>熟练</b> PROFICIENT</div>
+        </article>
+        <article class="skill-card">
+          <h3>用户研究</h3>
+          <p>访谈 / 可用性测试 / 问卷</p>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <div class="lvl"><b>参与</b> SUPPORT</div>
+        </article>
+        <article class="skill-card">
+          <h3>团队协作</h3>
+          <p>评审机制 / 跨职能推进 / 带教</p>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="lvl"><b>主导</b> LEAD</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 03 经历 ============ -->
+    <section class="sec" id="experience">
+      <div class="sec-key"><b>03</b> / EXPERIENCE</div>
+      <h2>工作经历。</h2>
+
+      <div class="tl">
+        <article class="tl-item">
+          <div class="tl-when">2023.04 — 至今 · 杭州 <span class="now"><i></i>CURRENT</span></div>
+          <h3>高级产品设计师 <em>@ 星屿科技</em></h3>
+          <ul>
+            <li>负责数据平台三条产品线，<b>年交付 9 个版本</b>。</li>
+            <li>从零搭建组件库与令牌，覆盖 <b>42 个组件</b>，一致性返工下降约 35%。</li>
+            <li>带 2 名初级设计师，建立双周评审与自检清单。</li>
+          </ul>
+        </article>
+        <article class="tl-item">
+          <div class="tl-when">2021.06 — 2023.03 · 上海</div>
+          <h3>产品设计师 <em>@ 光年实验室</em></h3>
+          <ul>
+            <li>重构 SaaS 后台信息架构，8 级菜单压平至 3 级，<b>核心任务时长缩短 22%</b>。</li>
+            <li>与前端落地 3 个可视化仪表盘，定义图表配色与标注规范。</li>
+          </ul>
+        </article>
+        <article class="tl-item">
+          <div class="tl-when">2019.09 — 2021.06 · 杭州</div>
+          <h3>视觉设计师 / 前端协作 <em>@ 蓝湾互动</em></h3>
+          <ul>
+            <li>完成 12 个品牌站点的视觉与切图实现，兼顾响应式与动效。</li>
+            <li>把交接流程改为组件化交付，返工次数减少约 <b>40%</b>。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 04 项目（横滑） ============ -->
+    <section class="sec" id="work">
+      <div>
+        <div class="sec-key"><b>04</b> / SELECTED WORK</div>
+        <h2>四个代表性的项目。</h2>
+        <p class="intro">左右滑动切换，点击卡片查看「背景 / 方案 / 结果」。</p>
+      </div>
+
+      <div class="cards-wrap">
+        <div class="cards" id="cards">
+          <button class="pcard" data-project="tide" aria-haspopup="dialog">
+            <div class="pthumb">
+              <span class="pindex">01 / DASHBOARD</span>
+              <span class="ptag">数据可视化</span>
+              <svg viewBox="0 0 640 400" aria-hidden="true">
+                <defs><linearGradient id="p1a" x1="90" y1="60" x2="540" y2="340" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#69D2E7"/><stop offset="1" stop-color="#A7DBD8"/>
+                </linearGradient></defs>
+                <g fill="none" stroke="#CBDDD9"><path d="M80 330H580M80 330V70"/></g>
+                <g fill="url(#p1a)" opacity=".9">
+                  <rect x="120" y="240" width="48" height="90" rx="7"/>
+                  <rect x="192" y="196" width="48" height="134" rx="7"/>
+                  <rect x="264" y="224" width="48" height="106" rx="7"/>
+                  <rect x="336" y="148" width="48" height="182" rx="7"/>
+                  <rect x="408" y="174" width="48" height="156" rx="7"/>
+                  <rect x="480" y="108" width="48" height="222" rx="7"/>
+                </g>
+                <path d="M120 272 L192 232 L264 252 L336 184 L408 202 L480 142" fill="none" stroke="#F38630" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="480" cy="142" r="6" fill="#FA6900"/>
+              </svg>
+            </div>
+            <div class="pbody">
+              <h3>潮汐 · 数据看板 <small>2025</small></h3>
+              <p>把 6 张分散报表收进一个可下钻的看板，统一 32 个指标口径。</p>
+              <div class="more"><span>TIDE / ANALYTICS</span><b>查看 →</b></div>
+            </div>
+          </button>
+
+          <button class="pcard" data-project="system" aria-haspopup="dialog">
+            <div class="pthumb">
+              <span class="pindex">02 / DESIGN SYSTEM</span>
+              <span class="ptag">设计系统</span>
+              <svg viewBox="0 0 640 400" aria-hidden="true">
+                <g stroke="#D6E4E1" fill="#fff">
+                  <rect x="90" y="96" width="150" height="56" rx="11"/>
+                  <rect x="90" y="168" width="150" height="56" rx="11"/>
+                  <rect x="90" y="240" width="150" height="56" rx="11"/>
+                </g>
+                <g fill="#69D2E7">
+                  <rect x="112" y="116" width="64" height="16" rx="8"/>
+                  <rect x="112" y="188" width="92" height="16" rx="8" opacity=".7"/>
+                  <rect x="112" y="260" width="46" height="16" rx="8" opacity=".5"/>
+                </g>
+                <g fill="none" stroke="#F38630" stroke-width="1.6">
+                  <rect x="300" y="96" width="160" height="200" rx="15"/>
+                  <rect x="486" y="96" width="100" height="94" rx="15"/>
+                  <rect x="486" y="202" width="100" height="94" rx="15"/>
+                </g>
+                <circle cx="380" cy="150" r="22" fill="#A7DBD8" opacity=".9"/>
+                <circle cx="380" cy="232" r="13" fill="#A7DBD8" opacity=".55"/>
+                <path d="M244 124H300M244 196H300M244 268H300" stroke="#CFDFDC" stroke-width="1.6" stroke-dasharray="5 6"/>
+              </svg>
+            </div>
+            <div class="pbody">
+              <h3>榫卯 · 设计系统 <small>2024</small></h3>
+              <p>42 个组件、120+ 令牌，设计与前端实现同源维护。</p>
+              <div class="more"><span>SYSTEM / COMPONENTS</span><b>查看 →</b></div>
+            </div>
+          </button>
+
+          <button class="pcard" data-project="loop" aria-haspopup="dialog">
+            <div class="pthumb">
+              <span class="pindex">03 / MOBILE APP</span>
+              <span class="ptag">产品设计</span>
+              <svg viewBox="0 0 640 400" aria-hidden="true">
+                <rect x="248" y="70" width="150" height="260" rx="22" fill="#fff" stroke="#D6E4E1"/>
+                <rect x="266" y="96" width="114" height="66" rx="11" fill="#A7DBD8" opacity=".85"/>
+                <rect x="266" y="176" width="114" height="9" rx="4.5" fill="#DCE8E5"/>
+                <rect x="266" y="194" width="80" height="9" rx="4.5" fill="#E6EFED"/>
+                <rect x="266" y="228" width="114" height="28" rx="9" fill="#F38630" opacity=".9"/>
+                <g fill="none" stroke="#69D2E7" stroke-width="1.6">
+                  <circle cx="466" cy="164" r="44" stroke-opacity=".8"/>
+                  <circle cx="466" cy="164" r="68" stroke-opacity=".4" stroke-dasharray="4 8"/>
+                  <circle cx="170" cy="240" r="32" stroke-opacity=".5"/>
+                </g>
+                <circle cx="466" cy="164" r="6" fill="#FA6900"/>
+              </svg>
+            </div>
+            <div class="pbody">
+              <h3>环线 · 移动端应用 <small>2024</small></h3>
+              <p>线下签到搬到手机端，单次签到从 20 分钟压到 6 秒。</p>
+              <div class="more"><span>LOOP / MOBILE</span><b>查看 →</b></div>
+            </div>
+          </button>
+
+          <button class="pcard" data-project="noise" aria-haspopup="dialog">
+            <div class="pthumb">
+              <span class="pindex">04 / BRAND &amp; WEB</span>
+              <span class="ptag">品牌与站点</span>
+              <svg viewBox="0 0 640 400" aria-hidden="true">
+                <path d="M80 330H600" stroke="#D6E4E1"/>
+                <text x="100" y="240" font-family="Instrument Serif, Georgia, serif" font-size="150" font-style="italic" fill="#0F232A" opacity=".9">No</text>
+                <path d="M104 266H410" stroke="#F38630" stroke-width="2.4"/>
+                <rect x="420" y="100" width="110" height="110" rx="16" fill="#A7DBD8" opacity=".8"/>
+                <rect x="420" y="226" width="52" height="52" rx="13" fill="#69D2E7"/>
+                <rect x="484" y="226" width="46" height="46" rx="23" fill="#69D2E7" opacity=".55"/>
+              </svg>
+            </div>
+            <div class="pbody">
+              <h3>白噪 · 品牌与官网 <small>2023</small></h3>
+              <p>为声音工作室做品牌与官网，用排版和留白表达“安静”。</p>
+              <div class="more"><span>NOISE / IDENTITY</span><b>查看 →</b></div>
+            </div>
+          </button>
+        </div>
+        <p class="swipe-hint">SWIPE 左右滑动</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 工具栈 ============ -->
+    <section class="sec" id="stack">
+      <div class="sec-key"><b>05</b> / TOOLKIT</div>
+      <h2>日常工具箱。</h2>
+
+      <div class="stack">
+        <div>
+          <h3>Design</h3>
+          <div class="chips"><span>Figma</span><span>Sketch</span><span>Illustrator</span><span>After Effects</span></div>
+        </div>
+        <div>
+          <h3>Build</h3>
+          <div class="chips"><span>HTML / CSS</span><span>TypeScript</span><span>React</span><span>D3.js</span><span>SVG</span></div>
+        </div>
+        <div>
+          <h3>Collaborate</h3>
+          <div class="chips"><span>Git</span><span>Storybook</span><span>Jira</span><span>Notion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 教育与荣誉 ============ -->
+    <section class="sec" id="education">
+      <div class="sec-key"><b>06</b> / EDUCATION</div>
+      <h2>教育与荣誉。</h2>
+
+      <div class="edu">
+        <div class="edu-card">
+          <h3>某某大学 · 大数据管理与应用<small>2015 — 2019</small></h3>
+          <p>学士学位 · 北京</p>
+          <ul>
+            <li><b>2019</b><span>毕业设计获院级优秀作品。</span></li>
+            <li><b>2018</b><span>校级设计竞赛一等奖（信息可视化组）。</span></li>
+          </ul>
+        </div>
+        <div class="edu-card">
+          <h3>荣誉与认证<small>2019 — 2025</small></h3>
+          <p>行业奖项与专业认证</p>
+          <ul>
+            <li><b>2025</b><span>某设计奖 · 数字产品类 银奖。</span></li>
+            <li><b>2024</b><span>公司年度设计奖 · 设计系统贡献。</span></li>
+            <li><b>2021</b><span>某交互设计大赛 · 入围 20 强。</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 联系 ============ -->
+    <section class="contact-sec" id="contact">
+      <div class="contact">
+        <p class="kicker"><i></i>07 / CONTACT</p>
+        <h2>有合适的岗位或项目，<br><em>随时找我聊。</em></h2>
+        <p class="lead">通常 24 小时内回复。也可以直接把岗位描述发到邮箱。</p>
+
+        <div class="clist">
+          <a href="mailto:3345454954@qq.com"><span>Email</span><b>3345454954@qq.com</b></a>
+          <div><span>WeChat</span><b>chenyu_design</b><button class="tap" data-copy="chenyu_design">复制</button></div>
+          <a href="tel:+8613617645948"><span>Phone</span><b>13617645948</b></a>
+          <div><span>Location</span><b>北京</b></div>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <label for="fname">怎么称呼</label>
+          <input id="fname" name="name" placeholder="姓名 / 昵称" autocomplete="name" required>
+          <label for="femail">邮箱</label>
+          <input id="femail" name="email" type="email" inputmode="email" placeholder="name@example.com" autocomplete="email" required>
+          <label for="fmsg">想说的话</label>
+          <textarea id="fmsg" name="message" rows="3" placeholder="岗位、项目背景，或只是想打个招呼…" required></textarea>
+          <button class="btn btn-primary" type="submit">发送留言</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <p class="hint">演示站点：表单不会真实发送，提交后仅在本页确认。</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <span>© 2026 陈屿 · 个人简历（手机版）</span>
+      <div class="swatches" aria-label="主题配色">
+        <i style="background:#69D2E7"></i><i style="background:#A7DBD8"></i><i style="background:#E0E4CC"></i><i style="background:#F38630"></i><i style="background:#FA6900"></i>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">返回封面</a>
+        <a href="../computer/resume.html">电脑版</a>
+        <a href="../assets/resume.pdf" download="陈屿-简历.pdf">下载 PDF</a>
+        <a href="#top" data-scroll>回到顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/>
+    </svg>
+  </button>
+
+  <!-- ============ 底部操作条 ============ -->
+  <div class="dock">
+    <div class="app-max">
+      <a class="dock-btn primary" href="mailto:3345454954@qq.com">
+        发邮件<small>EMAIL</small>
+      </a>
+      <a class="dock-btn" href="#contact" data-scroll>
+        留言<small>MESSAGE</small>
+      </a>
+      <button class="dock-btn" id="copyMail">
+        复制邮箱<small>COPY</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ 项目详情上滑面板 ============ -->
+  <div class="sheet-modal" id="sheetModal" role="dialog" aria-modal="true" aria-labelledby="smTitle" aria-hidden="true">
+    <button class="sm-mask" id="smMask" aria-label="关闭" tabindex="-1"></button>
+    <div class="sm-panel" id="smPanel">
+      <div class="sm-grip" aria-hidden="true"></div>
+      <div class="sm-head">
+        <span class="fig" id="smFig">FIG. 01</span>
+        <button class="sm-close" id="smClose" aria-label="关闭">×</button>
+      </div>
+      <div class="sm-art" id="smArt"></div>
+      <div class="sm-body">
+        <p class="en" id="smEn">DASHBOARD / 2025</p>
+        <h3 id="smTitle">项目名称</h3>
+        <div class="tags" id="smTags"></div>
+        <p class="desc" id="smDesc"></p>
+        <div class="spec" id="smSpec"></div>
+        <div class="block"><b class="k">背景</b><p id="smBg"></p></div>
+        <div class="block"><b class="k">方案</b><p id="smPlan"></p></div>
+        <div class="block"><b class="k">结果</b><p id="smResult"></p></div>
+        <div class="sm-actions">
+          <button class="btn" id="smBack">返回列表</button>
+          <a class="btn btn-primary" href="#contact" data-scroll id="smContact">聊聊类似项目</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* =====================================================================
+   手机端交互：导航 / 横滑 / 详情面板 / 复制 / 表单 / 打印
+   与电脑端一致的修复：锚点跳转带顶栏补偿，点“返回”可回到封面页。
+   ===================================================================== */
+(function(){
+  'use strict';
+
+  var $  = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var topbar = $('#topbar');
+
+  function barOffset(){
+    return (topbar ? topbar.getBoundingClientRect().height : 0) + 10;
+  }
+
+  function scrollToId(id, smooth){
+    var el = document.getElementById(id);
+    if(!el) return false;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - barOffset();
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth === false ? 'auto' : 'smooth' });
+    return true;
+  }
+
+  function handleHash(hash, smooth){
+    if(!hash || hash.charAt(0) !== '#') return false;
+    var id = decodeURIComponent(hash.slice(1));
+    if(id === 'top'){
+      window.scrollTo({ top:0, behavior: smooth === false ? 'auto' : 'smooth' });
+      return true;
+    }
+    return scrollToId(id, smooth);
+  }
+
+  /* 锚点点击统一接管 */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('[data-scroll]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) !== '#') return;
+    e.preventDefault();
+    closeDrawer();
+    closeSheet();
+    if(handleHash(href, true) && history.replaceState){
+      history.replaceState(null, '', href);
+    }
+  });
+
+  window.addEventListener('load', function(){
+    if(location.hash) setTimeout(function(){ handleHash(location.hash, false); }, 80);
+  });
+  window.addEventListener('hashchange', function(){ handleHash(location.hash, false); });
+
+  /* 进度条 + 回到顶部 */
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
+      var bar = $('#progressBar');
+      if(bar) bar.style.width = (p * 100).toFixed(2) + '%';
+      var btn = $('#toTop');
+      if(btn) btn.classList.toggle('show', window.pageYOffset > 380);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  $('#toTop').addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+    if(history.replaceState) history.replaceState(null, '', location.pathname);
+  });
+
+  /* 抽屉菜单 */
+  var drawer = $('#drawer'), menuBtn = $('#menuBtn');
+  function openDrawer(){
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    if(!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  $('#drawerClose').addEventListener('click', closeDrawer);
+  $('#drawerMask').addEventListener('click', closeDrawer);
+
+  /* 提示条 */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 复制 */
+  $$('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var text = btn.dataset.copy;
+      function done(){ toast('已复制：' + text); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }catch(err){ toast('复制失败，请手动选择文本'); }
+        ta.remove();
+      }
+    });
+  });
+
+  $('#copyMail').addEventListener('click', function(){
+    var mail = '3345454954@qq.com';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){ toast('已复制邮箱：' + mail); }, function(){ toast(mail); });
+    } else {
+      toast(mail);
+    }
+  });
+
+  /* 项目详情 */
+  var PROJECTS = {
+    tide:{
+      en:'TIDE / ANALYTICS · 2025', title:'潮汐 · 数据看板', fig:'FIG. 01 — BAR & TREND',
+      tags:['数据可视化','B 端产品','信息架构'],
+      desc:'一套面向运营团队的数据看板，把原本分散在 6 张报表的指标收进同一个可下钻界面。',
+      bg:'运营每天要开 6 张报表拼数据，指标口径不一致，周会一半时间在“数字对不对”上。',
+      plan:'先统一 32 个指标口径并写成字典，把看板拆成总览 / 趋势 / 异常三层；固定图表配色语义，为下钻路径设计面包屑。',
+      result:'上线 3 个月，运营周会准备时间从 4 小时降到 40 分钟；后续新增 3 条业务线直接复用同一结构。',
+      spec:[['周期','10 周'],['指标口径','32 个'],['图表规范','1 套'],['角色','主设计']]
+    },
+    system:{
+      en:'SYSTEM / COMPONENTS · 2024', title:'榫卯 · 设计系统', fig:'FIG. 02 — TOKENS & PARTS',
+      tags:['设计系统','组件库','文档'],
+      desc:'覆盖 42 个组件的设计系统，令牌与前端实现同源维护，文档本身就是使用说明。',
+      bg:'三个产品线的按钮有四种圆角、五种阴影，同一个“危险操作”颜色都不一样，每次改版都要重新对齐。',
+      plan:'建立三层令牌（基础色 / 语义色 / 组件变量），组件按原子 → 组合 → 页面模板分级；在 Storybook 维护可交互文档。',
+      result:'42 个组件、120+ 令牌，一致性返工下降约 35%；新人上手时间从两周缩短到三天。',
+      spec:[['组件','42 个'],['令牌','120+'],['产品线','3 条'],['维护','双人']]
+    },
+    loop:{
+      en:'LOOP / MOBILE · 2024', title:'环线 · 移动端应用', fig:'FIG. 03 — MOBILE FLOW',
+      tags:['移动端','原型验证','交互'],
+      desc:'把线下活动签到搬到手机端，两小时内完成从原型到可用版本的验证。',
+      bg:'线下签到靠纸质名单，排队最长超过 20 分钟，主办方无法实时知道到场率。',
+      plan:'做扫码 + 大号触控按钮的单手签到界面，弱网先把记录写本地再同步；用可点击原型在活动现场做了两轮测试。',
+      result:'签到平均耗时降到 6 秒，排队消失；后续复用到另外 4 场活动。',
+      spec:[['验证','2 轮'],['签到','6 秒'],['复用','4 场'],['角色','产品设计']]
+    },
+    noise:{
+      en:'NOISE / IDENTITY · 2023', title:'白噪 · 品牌与官网', fig:'FIG. 04 — TYPE & GRID',
+      tags:['品牌','官网','排版'],
+      desc:'为声音工作室做品牌与官网，用排版、留白与克制的动效表达“安静”。',
+      bg:'作品本身很安静，原网站却堆满轮播、弹层和自动播放，与内容气质相反。',
+      plan:'以字重跳跃明显的排版为主视觉，颜色收到黑白加一个暖橙；官网只保留作品列表与播放两个动作，动效统一 240ms 以内。',
+      result:'首页跳出率下降 28%，作品播放完成率提升；这套排版规范成为工作室物料基线。',
+      spec:[['页面','6 个'],['字体','2 套'],['动效','240ms'],['角色','品牌 + 站点']]
+    }
+  };
+
+  var sheet = $('#sheetModal'), lastFocus = null;
+
+  function openSheet(id){
+    var p = PROJECTS[id];
+    if(!p) return;
+    lastFocus = document.activeElement;
+
+    $('#smEn').textContent = p.en;
+    $('#smTitle').textContent = p.title;
+    $('#smFig').textContent = p.fig;
+    $('#smTags').innerHTML = p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+    $('#smDesc').textContent = p.desc;
+    $('#smBg').textContent = p.bg;
+    $('#smPlan').textContent = p.plan;
+    $('#smResult').textContent = p.result;
+    $('#smSpec').innerHTML = p.spec.map(function(row){
+      return '<div><span>' + row[0] + '</span><b>' + row[1] + '</b></div>';
+    }).join('');
+
+    /* 复用卡片里的 SVG 作为大图 */
+    var srcCard = document.querySelector('.pcard[data-project="' + id + '"] .pthumb svg');
+    $('#smArt').innerHTML = srcCard ? srcCard.outerHTML : '';
+
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('#smPanel').scrollTop = 0;
+    $('#smClose').focus({ preventScroll:true });
+  }
+
+  function closeSheet(){
+    if(!sheet.classList.contains('open')) return;
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+  }
+
+  $$('.pcard').forEach(function(card){
+    card.addEventListener('click', function(){ openSheet(card.dataset.project); });
+  });
+  $('#smClose').addEventListener('click', closeSheet);
+  $('#smMask').addEventListener('click', closeSheet);
+  $('#smBack').addEventListener('click', closeSheet);
+  $('#smContact').addEventListener('click', function(){ setTimeout(closeSheet, 60); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeSheet(); closeDrawer(); }
+  });
+
+  /* 表单（演示） */
+  var form = $('#contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#fname').value.trim();
+    var email = $('#femail').value.trim();
+    var msg = $('#fmsg').value.trim();
+    var out = $('#formMsg');
+    if(!name || !email || !msg){
+      out.style.color = '#FFB27A';
+      out.textContent = '请把姓名、邮箱和内容填完整，我再帮您提交。';
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      out.style.color = '#FFB27A';
+      out.textContent = '邮箱格式看起来不对，请再检查一下。';
+      return;
+    }
+    out.style.color = '#7BD3E4';
+    out.textContent = '✓ 已在本地确认，' + name + '。演示站点，未真实发送。';
+    form.reset();
+  });
+
+  /* PDF 下载由 <a download> 直接完成，指向 ../assets/resume.pdf（占位文件，可覆盖替换） */
+})();
+</script>
+</body>
+</html>

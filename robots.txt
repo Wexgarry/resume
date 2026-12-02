@@ -1,0 +1,4 @@
+# 默认不收录：简历含真实手机号与邮箱，先只通过链接分享。
+# 如果希望 HR 能在搜索引擎里找到，把下面的 Disallow: / 改成 Disallow:（留空）
+User-agent: *
+Disallow: /

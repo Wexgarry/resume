@@ -1,0 +1,29 @@
+# Netlify 部署配置（把本文件夹作为发布目录，无需构建）
+[build]
+  publish = "."
+
+# HTML 不缓存，改完立刻生效
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# 静态资源缓存一天
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# 简历 PDF 强制下载（而不是浏览器内联预览）
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"chen-yu-resume.pdf\""
+    Cache-Control = "public, max-age=86400"
+
+# 基本安全响应头
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
